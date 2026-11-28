@@ -98,7 +98,7 @@ internal sealed class PotMealMeshCache : ModSystem
 
         int potFaces = mesh.TextureIndicesCount;
         int potVertices = mesh.VerticesCount;
-        var meal = capi.ModLoader.GetModSystem<MealMeshCache>().GenMealMesh(recipe, contents, new(0, block.yoff / 16, 0));
+        var meal = capi.ModLoader.GetModSystem<MealMeshCache>()?.GenMealMesh(recipe, contents, new(0, block.yoff / 16, 0));
 
         int[]? mealStarts = null;
         MealWidening.Widen? widen = null;

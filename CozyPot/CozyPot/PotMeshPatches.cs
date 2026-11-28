@@ -103,6 +103,16 @@ internal static class CookedPotInFirepitPatch
     }
 }
 
+// Since 1.23 a clay pot on a cold firepit is drawn as a static lidded mesh, which would hide the food level.
+[HarmonyPatch(typeof(BlockEntityFirepit), "ForceStaticMesh")]
+internal static class FirepitStaticPotPatch
+{
+    private static void Postfix(BlockEntityFirepit __instance, ref bool __result)
+    {
+        if (__result && PotFoodLevel.IsPot(__instance.inputStack?.Block)) __result = false;
+    }
+}
+
 [HarmonyPatch(typeof(BlockEntityFirepit), "UpdateRenderer")]
 internal static class FirepitPotSyncPatch
 {
